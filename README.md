@@ -2,9 +2,9 @@
 
 EM_stu 是一个 VS Code 插件。选一个机器学习项目，设定想改进的指标，就可以在编辑器里查看候选方案、训练和评估结果，并用实测值与基线对照。
 
-**[下载 EM_stu 1.0.47 安装包（VSIX）](https://anonymous.4open.science/api/repo/em-stu-1-0-25-6E0B/file/em_stu_1.0.47.vsix)**
+**[下载 EM_stu 1.0.48 安装包（VSIX）](https://anonymous.4open.science/api/repo/em-stu-1-0-25-6E0B/file/em_stu_1.0.48.vsix)**
 
-1.0.47 修复了切换预制项目时任务 Prompt 串用的问题。如果旧任务里出现了另一个项目的完整预制 Prompt，升级后重新打开任务，核对已纠正的文本，再点「保存任务」即可写回。
+1.0.48 更新了 MovieLens 100K · SASRec 示例。升级后，在「新手科研入门」重新下载该项目，即可用新的验证集基线和目标开始实验。
 
 ## 一个 DeepFM 实验，怎样从想法走到对照
 
@@ -30,7 +30,7 @@ MovieLens Latest 预制项目用用户、电影和标签预测打标签行为。
 
 ## 安装与首次配置
 
-1. 打开 VS Code 桌面版（1.99 或更高的 1.x 版本）。在「扩展」视图右上角点「…」→「从 VSIX 安装…」，选择 `em_stu_1.0.47.vsix`。安装后在命令面板执行 `Developer: Reload Window`。
+1. 打开 VS Code 桌面版（1.99 或更高的 1.x 版本）。在「扩展」视图右上角点「…」→「从 VSIX 安装…」，选择 `em_stu_1.0.48.vsix`。安装后在命令面板执行 `Developer: Reload Window`。
 2. 打开并信任一个工作目录，点击左侧 **EM_stu**。首次使用时，点右上角「设置」→「安装 Python 环境」，按提示完成配置。下载预制项目或克隆远程仓库需要在 macOS 或 Linux 的本地 VS Code 窗口中操作。
 3. 在「设置」中选择并登录执行后端。默认优先使用 Codex CLI，也可以选择 Qoder CLI。返回任务页即可核对本次实验的后端、模型和登录方式。
 
@@ -50,10 +50,18 @@ MovieLens Latest 预制项目用用户、电影和标签预测打标签行为。
 | --- | --- | --- |
 | 图像分类 | MNIST · SmallCNN、Fashion-MNIST · SmallCNN、CIFAR-10 · ResNet-18、CIFAR-100 · SmallCNN | Top-1 准确率 |
 | 点击率预估 | Frappe · FM、MovieLens Latest · DeepFM | AUC |
-| 序列推荐 | MovieLens 100K · SASRec | HR@10 |
+| 序列推荐 | MovieLens 100K · SASRec | 验证集 HR@10 |
+
+### 在 SASRec 上验证一个改动
+
+HR@10 衡量有多少用户的下一部电影进入了推荐前十。原版 SASRec 训练 30 个 epoch 后，在 943 名验证用户中命中 151 人（HR@10 **0.1601**）。示例将目标设为 **0.18**，对应至少命中 **170 人**。
+
+![SASRec 项目卡片，显示 30 个 epoch 的验证集 HR@10 基线 0.1601 和目标 0.18](./docs/screenshots/sasrec-validation.png)
+
+先复现原版，再实现并检验一个候选改动。两组使用相同的数据划分、种子和样本顺序，各训练 30 个 epoch、更新 240 次。候选要同时达到 0.18 并超过同轮原版，评估还会报告验证 NDCG@10。方案选定后才进行一次最终测试。[下载 SASRec 示例源码](https://anonymous.4open.science/api/repo/em-stu-1-0-25-6E0B/file/examples/sasrec-ml100k-253cd76a5daf.zip)
 
 ## 下载校验与许可
 
-安装包的 SHA-256 为 `dbec26a9a5982d84ac243c2bcd56de57401a91778741969bb17d40f96cf545a3`。
+安装包的 SHA-256 为 `b251e2acc4f3ae10184d08b4345287b3ec8caacf91220d2daf62113583b8ddbe`。
 
 插件原创代码和文档采用 Apache License 2.0。安装包中的 `LICENSE.txt`、`NOTICE` 和 `THIRD_PARTY_NOTICES.md` 收录许可条款、项目与数据署名及第三方组件声明。
