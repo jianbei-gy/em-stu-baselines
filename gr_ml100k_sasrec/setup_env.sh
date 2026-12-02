@@ -4,7 +4,7 @@
 # 为本项目创建本地 .venv 并安装 requirements.txt 中锁定的依赖。
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-PY="${PYTHON:-python3.13}"
+PY="${PYTHON:-python3.12}"
 VENV="$ROOT/.venv"
 
 if [[ ! -x "$VENV/bin/python" ]]; then

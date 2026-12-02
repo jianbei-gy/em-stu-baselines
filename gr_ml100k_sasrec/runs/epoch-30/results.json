@@ -1,0 +1,225 @@
+{
+  "project_id": "gr_ml100k_sasrec",
+  "task": "sequential recommendation",
+  "dataset": "MovieLens 100K (GroupLens official u.data, time-sorted leave-one-out implicit)",
+  "model": "SASRec",
+  "metrics": {
+    "val_hr@10": 0.16012725308300454,
+    "val_ndcg@10": 0.08165966111017058
+  },
+  "split": "validation",
+  "checkpoint_selection": "highest validation HR@10, then highest validation NDCG@10, then earliest epoch",
+  "n_users": 943,
+  "n_items": 1682,
+  "epochs": 30,
+  "best_epoch": 30,
+  "optimizer_steps": 240,
+  "device": "cpu",
+  "seed": 42,
+  "duration_sec": 28.6,
+  "timestamp": "2026-12-02T15:55:24.533018+08:00",
+  "command": "python scripts/train.py --epochs 30 --batch-size 128 --seed 42 --num-threads 2 --checkpoint-dir runs/control --output runs/control/results.json",
+  "runtime": {
+    "python": "3.12.12",
+    "pytorch": "2.12.0",
+    "numpy": "2.4.2",
+    "threads": 2
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 7.431216209568689,
+      "val_hr@10": 0.012725344633393204,
+      "val_ndcg@10": 0.004814388844493702
+    },
+    {
+      "epoch": 2,
+      "train_loss": 7.2109087462715795,
+      "val_hr@10": 0.03287380695350919,
+      "val_ndcg@10": 0.01294779379517314
+    },
+    {
+      "epoch": 3,
+      "train_loss": 6.9457309642791945,
+      "val_hr@10": 0.046659596939892176,
+      "val_ndcg@10": 0.018341392407061438
+    },
+    {
+      "epoch": 4,
+      "train_loss": 6.79977773134015,
+      "val_hr@10": 0.05620360503235905,
+      "val_ndcg@10": 0.0234067290251006
+    },
+    {
+      "epoch": 5,
+      "train_loss": 6.742782502860564,
+      "val_hr@10": 0.05726405041942161,
+      "val_ndcg@10": 0.03012545519406697
+    },
+    {
+      "epoch": 6,
+      "train_loss": 6.726230064908957,
+      "val_hr@10": 0.06468716867007354,
+      "val_ndcg@10": 0.03281557539029566
+    },
+    {
+      "epoch": 7,
+      "train_loss": 6.719228968557069,
+      "val_hr@10": 0.06256627782088954,
+      "val_ndcg@10": 0.033475849226369966
+    },
+    {
+      "epoch": 8,
+      "train_loss": 6.708446617398578,
+      "val_hr@10": 0.06256627782088954,
+      "val_ndcg@10": 0.0346000497096069
+    },
+    {
+      "epoch": 9,
+      "train_loss": 6.691399571610324,
+      "val_hr@10": 0.06362672320795211,
+      "val_ndcg@10": 0.03378679097678477
+    },
+    {
+      "epoch": 10,
+      "train_loss": 6.653582979728487,
+      "val_hr@10": 0.06574761390701837,
+      "val_ndcg@10": 0.029305625282235893
+    },
+    {
+      "epoch": 11,
+      "train_loss": 6.597481667014395,
+      "val_hr@10": 0.06892894982722758,
+      "val_ndcg@10": 0.03170112057066545
+    },
+    {
+      "epoch": 12,
+      "train_loss": 6.523766072466489,
+      "val_hr@10": 0.08907741216561448,
+      "val_ndcg@10": 0.03917682354169585
+    },
+    {
+      "epoch": 13,
+      "train_loss": 6.44389542970647,
+      "val_hr@10": 0.07741251260769076,
+      "val_ndcg@10": 0.03894662788712586
+    },
+    {
+      "epoch": 14,
+      "train_loss": 6.358183637823423,
+      "val_hr@10": 0.09756097587838784,
+      "val_ndcg@10": 0.04755028720040463
+    },
+    {
+      "epoch": 15,
+      "train_loss": 6.281185627967776,
+      "val_hr@10": 0.10816542913274067,
+      "val_ndcg@10": 0.05175716686729156
+    },
+    {
+      "epoch": 16,
+      "train_loss": 6.208713056305406,
+      "val_hr@10": 0.11452810298789723,
+      "val_ndcg@10": 0.05448841493999465
+    },
+    {
+      "epoch": 17,
+      "train_loss": 6.142456805002984,
+      "val_hr@10": 0.13149522824858811,
+      "val_ndcg@10": 0.06328061859055263
+    },
+    {
+      "epoch": 18,
+      "train_loss": 6.079767247716633,
+      "val_hr@10": 0.1314952279483526,
+      "val_ndcg@10": 0.06415989757184638
+    },
+    {
+      "epoch": 19,
+      "train_loss": 6.01803821852121,
+      "val_hr@10": 0.12937433655795463,
+      "val_ndcg@10": 0.0668107033850406
+    },
+    {
+      "epoch": 20,
+      "train_loss": 5.965575076756133,
+      "val_hr@10": 0.13361611872247775,
+      "val_ndcg@10": 0.06930338354309189
+    },
+    {
+      "epoch": 21,
+      "train_loss": 5.912595257277607,
+      "val_hr@10": 0.13573700858009455,
+      "val_ndcg@10": 0.07194868699585266
+    },
+    {
+      "epoch": 22,
+      "train_loss": 5.8647498488333945,
+      "val_hr@10": 0.1431601278223137,
+      "val_ndcg@10": 0.07587049784551622
+    },
+    {
+      "epoch": 23,
+      "train_loss": 5.826120405397415,
+      "val_hr@10": 0.14634146245072022,
+      "val_ndcg@10": 0.07697635560374498
+    },
+    {
+      "epoch": 24,
+      "train_loss": 5.789735006330233,
+      "val_hr@10": 0.13785790150327368,
+      "val_ndcg@10": 0.07357464200586934
+    },
+    {
+      "epoch": 25,
+      "train_loss": 5.758249470621838,
+      "val_hr@10": 0.14846235414135367,
+      "val_ndcg@10": 0.07704647636773856
+    },
+    {
+      "epoch": 26,
+      "train_loss": 5.7275284655377945,
+      "val_hr@10": 0.14634146398350137,
+      "val_ndcg@10": 0.07607196005948148
+    },
+    {
+      "epoch": 27,
+      "train_loss": 5.700832877290255,
+      "val_hr@10": 0.143160126589768,
+      "val_ndcg@10": 0.07613267962083078
+    },
+    {
+      "epoch": 28,
+      "train_loss": 5.673444467471435,
+      "val_hr@10": 0.15164369030254138,
+      "val_ndcg@10": 0.07994426406074556
+    },
+    {
+      "epoch": 29,
+      "train_loss": 5.650028922967353,
+      "val_hr@10": 0.148462352908808,
+      "val_ndcg@10": 0.0774895266046074
+    },
+    {
+      "epoch": 30,
+      "train_loss": 5.6269853913213845,
+      "val_hr@10": 0.16012725308300454,
+      "val_ndcg@10": 0.08165966111017058
+    }
+  ],
+  "stop_reason": "completed",
+  "notes": "Full-catalog validation on the penultimate item of each user's sequence, masking training interactions. Use scripts/eval.py --split test only after model selection.",
+  "stats": {
+    "n_users": 943,
+    "n_items": 1682,
+    "n_train_interactions": 98114,
+    "n_val": 943,
+    "n_test": 943,
+    "min_train_len": 18,
+    "max_train_len": 735,
+    "median_train_len": 63.0,
+    "dataset": "MovieLens 100K (GroupLens official u.data)",
+    "source": "https://files.grouplens.org/datasets/movielens/ml-100k.zip",
+    "protocol": "time-sorted leave-one-out; implicit (all ratings); users with <3 interactions dropped"
+  }
+}

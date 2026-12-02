@@ -59,9 +59,6 @@ def write_results(path: Path, payload: dict) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     text = json.dumps(payload, indent=2, ensure_ascii=False) + "\n"
     path.write_text(text)
-    cwd_copy = Path.cwd() / "results.json"
-    if cwd_copy.resolve() != path.resolve():
-        cwd_copy.write_text(text)
     print("Wrote", path, flush=True)
 
 
@@ -360,9 +357,10 @@ def get_args():
     p.add_argument("--seed", type=int, default=42)
     p.add_argument("--num-threads", type=int, default=2)
     p.add_argument("--max-seconds", type=int, default=10000)
-    p.add_argument("--patience", type=int, default=5)
+    p.add_argument("--patience", type=int, default=0, help="Validation checks before early stopping (0 trains the full budget).")
     p.add_argument("--eval-batch-size", type=int, default=256)
     p.add_argument("--output", type=Path, default=RESULTS_PATH)
+    p.add_argument("--checkpoint-dir", type=Path, default=CKPT_DIR)
     return p.parse_args()
 
 
@@ -385,9 +383,9 @@ def main():
     train_ds = SASRecTrainDataset(splits["train"], args.max_len)
     loader = DataLoader(train_ds, batch_size=args.batch_size, shuffle=True, drop_last=False)
     optimizer = torch.optim.Adam(model.parameters(), lr=args.lr)
-    CKPT_DIR.mkdir(parents=True, exist_ok=True)
-    best_ndcg = -1.0
-    best_path = CKPT_DIR / "best.pt"
+    args.checkpoint_dir.mkdir(parents=True, exist_ok=True)
+    best_score = (-1.0, -1.0)
+    best_path = args.checkpoint_dir / "best.pt"
     history = []
     t0 = time.time()
     stopped = "completed"
@@ -401,54 +399,50 @@ def main():
         row = {"epoch": epoch, "train_loss": tr_loss, "val_hr@10": val["hr@10"], "val_ndcg@10": val["ndcg@10"]}
         history.append(row)
         print(row, flush=True)
-        if val["ndcg@10"] > best_ndcg:
-            best_ndcg = val["ndcg@10"]
+        score = (val["hr@10"], val["ndcg@10"])
+        if score > best_score:
+            best_score = score
             torch.save(
-                {"model": model.state_dict(), "n_items": n_items, "args": {**vars(args), "output": str(args.output)}, "val": val, "epoch": epoch},
+                {"model": model.state_dict(), "n_items": n_items, "args": {**vars(args), "output": str(args.output), "checkpoint_dir": str(args.checkpoint_dir)}, "val": val, "epoch": epoch},
                 best_path,
             )
             bad = 0
         else:
             bad += 1
-            if bad >= args.patience:
+            if args.patience > 0 and bad >= args.patience:
                 stopped = "early_stop"
                 break
-    ckpt = load_checkpoint(best_path, device) if best_path.exists() else None
-    if ckpt:
-        model.load_state_dict(ckpt["model"])
-        best_epoch = ckpt["epoch"]
-    else:
-        best_epoch = 0
-    test = evaluate_split(model, splits, args.max_len, device, "test", args.eval_batch_size)
+    if not history:
+        raise RuntimeError("Training ended before the first validation checkpoint.")
+    ckpt = load_checkpoint(best_path, device)
+    model.load_state_dict(ckpt["model"])
+    validation = evaluate_split(model, splits, args.max_len, device, "val", args.eval_batch_size)
     payload = {
         "project_id": "gr_ml100k_sasrec",
         "task": "sequential recommendation",
         "dataset": "MovieLens 100K (GroupLens official u.data, time-sorted leave-one-out implicit)",
         "model": "SASRec",
-        "metrics": {"hr@10": test["hr@10"], "ndcg@10": test["ndcg@10"]},
-        "split": "leave-one-out last item (full ranking, excluding train+val items)",
+        "metrics": {"val_hr@10": validation["hr@10"], "val_ndcg@10": validation["ndcg@10"]},
+        "split": "validation",
+        "checkpoint_selection": "highest validation HR@10, then highest validation NDCG@10, then earliest epoch",
         "n_users": splits["n_users"],
         "n_items": splits["n_items"],
-        "epochs": best_epoch,
+        "epochs": len(history),
+        "best_epoch": ckpt["epoch"],
+        "optimizer_steps": len(history) * len(loader),
         "device": str(device),
         "seed": args.seed,
         "duration_sec": round(time.time() - t0, 2),
         "timestamp": now_shanghai(),
-        "command": "python scripts/train.py " + " ".join([
-            f"--epochs {args.epochs}",
-            f"--batch-size {args.batch_size}",
-            f"--lr {args.lr}",
-            f"--hidden {args.hidden}",
-            f"--max-len {args.max_len}",
-            f"--seed {args.seed}",
-        ]),
+        "command": "python scripts/train.py " + " ".join(sys.argv[1:]),
+        "runtime": {"python": sys.version.split()[0], "pytorch": str(torch.__version__), "numpy": np.__version__, "threads": torch.get_num_threads()},
         "history": history,
         "stop_reason": stopped,
-        "notes": "Causal SASRec (hidden 64, max len 50, 2 layers). Metrics are full-rank HR@10 and NDCG@10 on the official GroupLens MovieLens 100K interactions after time-sorted leave-one-out. Numbers come from this run only.",
+        "notes": "Full-catalog validation on the penultimate item of each user's sequence, masking training interactions. Use scripts/eval.py --split test only after model selection.",
         "stats": splits.get("stats", {}),
     }
     write_results(args.output, payload)
-    print(json.dumps({"test": test, "best_epoch": best_epoch, "stop_reason": stopped}, indent=2), flush=True)
+    print(json.dumps({"validation": validation, "best_epoch": ckpt["epoch"], "stop_reason": stopped}, indent=2), flush=True)
 
 
 if __name__ == "__main__":
