@@ -2,9 +2,9 @@
 
 EM_stu 是一个 VS Code 插件。选一个机器学习项目，设定想改进的指标，就可以在编辑器里查看候选方案、训练和评估结果，并用实测值与基线对照。
 
-**[下载 EM_stu 1.0.48 安装包（VSIX）](https://anonymous.4open.science/api/repo/em-stu-1-0-25-6E0B/file/em_stu_1.0.48.vsix)**
+**[下载 EM_stu 1.0.49 安装包（VSIX）](https://anonymous.4open.science/api/repo/em-stu-1-0-25-6E0B/file/em_stu_1.0.49.vsix)**
 
-1.0.48 更新了 MovieLens 100K · SASRec 示例。升级后，在「新手科研入门」重新下载该项目，即可用新的验证集基线和目标开始实验。
+1.0.49 修复了实验计划因候选标题写法不同而失败的问题。计划按编号直接引用原候选，运行页沿用原卡片的标题、灵感和论文。如果旧任务在「实验计划」提示「本轮策略必须选自本次候选池」，安装新版并重载 VS Code，待插件 Python 环境就绪后，打开原任务点「恢复运行」即可接着做实验。
 
 ## 一个 DeepFM 实验，怎样从想法走到对照
 
@@ -30,7 +30,7 @@ MovieLens Latest 预制项目用用户、电影和标签预测打标签行为。
 
 ## 安装与首次配置
 
-1. 打开 VS Code 桌面版（1.99 或更高的 1.x 版本）。在「扩展」视图右上角点「…」→「从 VSIX 安装…」，选择 `em_stu_1.0.48.vsix`。安装后在命令面板执行 `Developer: Reload Window`。
+1. 打开 VS Code 桌面版（1.99 或更高的 1.x 版本）。在「扩展」视图右上角点「…」→「从 VSIX 安装…」，选择 `em_stu_1.0.49.vsix`。安装后在命令面板执行 `Developer: Reload Window`。
 2. 打开并信任一个工作目录，点击左侧 **EM_stu**。首次使用时，点右上角「设置」→「安装 Python 环境」，按提示完成配置。下载预制项目或克隆远程仓库需要在 macOS 或 Linux 的本地 VS Code 窗口中操作。
 3. 在「设置」中选择并登录执行后端。默认优先使用 Codex CLI，也可以选择 Qoder CLI。返回任务页即可核对本次实验的后端、模型和登录方式。
 
@@ -62,6 +62,6 @@ HR@10 衡量有多少用户的下一部电影进入了推荐前十。原版 SASR
 
 ## 下载校验与许可
 
-安装包的 SHA-256 为 `b251e2acc4f3ae10184d08b4345287b3ec8caacf91220d2daf62113583b8ddbe`。
+安装包的 SHA-256 为 `8ca4052808a4af840ea8ae6bb446540c44b0647e30783b2e89d470ea25ba0f1c`。
 
 插件与预制项目的原创代码和文档采用 Apache License 2.0。数据集、模型权重及第三方组件遵循各自的使用条款。[许可证](./LICENSE) · [第三方材料许可说明](./LICENSING.md) · [数据下载与校验清单](./downloads.json)
