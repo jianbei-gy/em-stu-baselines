@@ -12,25 +12,25 @@
 
 ## 验证一个想法
 
-1. 在本机先复现原版对照。对照和候选沿用同一划分、随机种子、训练样本顺序、batch 大小和 240 次参数更新。
-2. 给出一个可验证的改动，例如检验输入端的近期位置权重能否改善下一物品预测。每轮说明改了哪里，记录候选相对同预算对照的验证 HR@10 和 NDCG@10。达标需要候选验证 HR@10 达到 0.18，且超过同轮原版对照。
+1. 从候选池选一个可以验证的改动，例如检验输入端的近期位置权重能否改善下一物品预测。默认直接训练候选，以 `runs/epoch-30/results.json` 中的原版实测成绩作对照。
+2. 沿用参照记录的数据划分、随机种子、训练样本顺序、batch 大小和 240 次参数更新。报告候选验证 HR@10、NDCG@10 以及相对原版的差值。达标需要候选验证 HR@10 达到 0.18。若任务 Prompt 明确要求本机重跑原版，另存这次成绩，并与候选作同预算比较。
 3. 按验证成绩冻结方案及 checkpoint 后，做一次最终测试，报告测试 HR@10 和 NDCG@10。在 943 名验证用户上，达到 0.18 至少要命中 170 人。
 
 ## 数据与评估口径
 
 使用 GroupLens MovieLens 100K 的 100,000 条评分作为隐式反馈，按用户时间顺序留出倒数第二次交互作验证、最后一次作测试。训练部分有 98,114 次交互。验证时对全部 943 名用户和 1,682 部电影做全物品排序，屏蔽各用户的训练交互。最终测试另屏蔽已用于验证的交互。数据下载和文件校验见[数据说明](./DATA.md)。
 
-## 复现与最终测试
+## 候选训练与最终测试
 
-EM_stu 下载预制项目时会准备 `data/u.data`。从源码开始时请先按数据说明准备该文件。项目参照环境为 Python 3.12.12、PyTorch 2.12.0、NumPy 2.4.2，使用 CPU 和两个计算线程。在项目根目录运行以下命令，训练及单独复评都会给出验证集指标。
+EM_stu 下载预制项目时会准备 `data/u.data`。从源码开始时请先按数据说明准备该文件。项目参照环境为 Python 3.12.12、PyTorch 2.12.0、NumPy 2.4.2，使用 CPU 和两个计算线程。完成候选改动后，在项目根目录训练并复评其验证集指标。
 
 ```bash
 bash setup_env.sh
-.venv/bin/python scripts/train.py --epochs 30 --batch-size 128 --seed 42 --num-threads 2 --checkpoint-dir runs/control --output runs/control/results.json
-.venv/bin/python scripts/eval.py --split val --ckpt runs/control/best.pt
+.venv/bin/python scripts/train.py --epochs 30 --batch-size 128 --seed 42 --num-threads 2 --checkpoint-dir runs/candidate --output runs/candidate/results.json
+.venv/bin/python scripts/eval.py --split val --ckpt runs/candidate/best.pt
 ```
 
-为候选方案指定独立的 checkpoint 和结果目录，例如 `runs/candidate/`。冻结最终方案后，用选中的 checkpoint 路径执行测试。
+需要重新测量原版时，在原版代码上使用相同的训练命令，把 checkpoint 和结果目录设为 `runs/control/`。冻结最终方案后，用选中的 checkpoint 路径执行测试。
 
 ```bash
 .venv/bin/python scripts/eval.py --split test --ckpt runs/candidate/best.pt
