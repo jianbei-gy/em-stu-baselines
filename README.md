@@ -2,9 +2,11 @@
 
 EM_stu 是一个 VS Code 插件。选一个机器学习项目，设定要改进的指标，即可在编辑器里查看候选方案、论文依据，以及每轮实测值和对照。
 
-**[下载 EM_stu 1.0.56 安装包（VSIX）](https://anonymous.4open.science/api/repo/em-stu-1-0-25-6E0B/file/em_stu_1.0.56.vsix)**
+**[下载 EM_stu 1.0.60 安装包（VSIX）](https://anonymous.4open.science/api/repo/em-stu-1-0-25-6E0B/file/em_stu_1.0.60.vsix)**
 
-新版用方案目录浏览候选，运行页用更清晰的分隔线区分轮次和执行节点。点击「灵感来源」可展开说明和编号论文。每轮的「详情文件」集中提供各阶段的报告。
+项目准备、任务配置和运行任务共用带 1、2、3 编号的全宽步骤栏，当前任务选择放在步骤栏下方。任务配置页的 Python 安装提示旁有设置入口。
+
+用方案目录浏览候选，运行页用分隔线区分轮次和执行节点。点击「灵感来源」可展开说明和编号论文。每轮的「详情文件」集中提供各阶段的报告。
 
 ## 一次 SASRec 实验
 
@@ -25,7 +27,7 @@ EM_stu 是一个 VS Code 插件。选一个机器学习项目，设定要改进�
 
 ## 安装并运行
 
-1. 在 VS Code 桌面版（1.99 或更高的 1.x 版本）打开「扩展」，点击右上角「…」→「从 VSIX 安装…」，选择 `em_stu_1.0.56.vsix`。安装后在命令面板执行 `Developer: Reload Window`。
+1. 在 VS Code 桌面版（1.99 或更高的 1.x 版本）打开「扩展」，点击右上角「…」→「从 VSIX 安装…」，选择 `em_stu_1.0.60.vsix`。安装后在命令面板执行 `Developer: Reload Window`。
 2. 打开并信任工作目录。在左侧打开 **EM_stu**，点右上角「设置」→「安装 Python 环境」，然后配置并登录 Codex CLI 或 Qoder CLI。
 3. 在「项目准备」打开「新手科研入门」。选择 **MovieLens 100K · SASRec**，核对基线、目标和任务 Prompt，点「确认下载」。也可从远程仓库或本地项目开始。
 4. 在「任务配置」核对主指标、基线和目标，设置最大迭代轮数。点「校验并继续」，然后点「启动任务」。运行期间可查看「运行流程」和「日志」，结束后可在「历史」重新打开。
@@ -42,6 +44,6 @@ SASRec 示例默认沿用 `runs/epoch-30/results.json` 的实测验证基线，�
 
 ## 下载校验与许可
 
-安装包的 SHA-256 为 `20127d283eec0a588c57b1df33d95daaefb33b1893c17d0273333d0c2443dfc9`。
+安装包的 SHA-256 为 `e99be64faa3a0707c9727f3acd98fd479febbc72581089c5c9ff0b8fa38c7f4f`。
 
 插件原创代码和文档采用 Apache License 2.0。安装包中的 `LICENSE.txt`、`NOTICE` 和 `THIRD_PARTY_NOTICES.md` 收录许可条款、项目与数据署名及第三方组件声明。
